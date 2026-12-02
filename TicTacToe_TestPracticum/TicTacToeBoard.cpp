@@ -57,6 +57,12 @@ bool TicTacToeBoard::writeSquare(int row, int col, Player currentPlayer) {
 	// use helper function to validate parameters, if invalid exception thrown, won't get pass the call
 	validateRowsAndColumns(row, col);
 
+	// ensure no-one has already won the game - if so, don't allow any more moves
+	// wrong error message likely displayed, but caller should check for a winner before calling writeSquare() - this is just a safety check
+	if (this->isWinner(X) || this->isWinner(O)) {
+		return false;
+	}
+
 	// if within range & the square is empty, enter the player's move, update # of spaces played & return true
 	if (this -> isSquareEmpty(row, col)) {
 		board[row][col] = currentPlayer;
@@ -115,7 +121,7 @@ bool TicTacToeBoard::isDraw() const {
 //   Legacy version - exhaustive check - cell by cell
 bool TicTacToeBoard::isWinner(Player playerToCheck) const {
 
-	return (matchesWinningPattern(playerToCheck));   // set based refactor
+	// return (matchesWinningPattern(playerToCheck));   // set based refactor
 	
 	// check rows
 	for (int r = 0; r < BOARD_NUM_ROWS; r++) {
