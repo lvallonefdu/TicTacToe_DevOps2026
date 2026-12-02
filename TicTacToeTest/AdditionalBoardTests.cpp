@@ -97,9 +97,9 @@ namespace TicTacToeTest
 			board.writeSquare(2, 0, TicTacToeBoard::O);
 			board.writeSquare(2, 1, TicTacToeBoard::X);
 			// Prior to final move - rerun precondition checks
-			Assert::IsFalse(board.isDraw());
-			Assert::IsFalse(board.isWinner(TicTacToeBoard::O));
-			Assert::IsFalse(board.isWinner(TicTacToeBoard::X));
+			Assert::IsFalse(board.isDraw(), L"Expected no draw before final move");
+			Assert::IsFalse(board.isWinner(TicTacToeBoard::O), L"Expected no winner for O before final move");
+			Assert::IsFalse(board.isWinner(TicTacToeBoard::X), L"Expected no winner for X before final move");
 			// Create the draw
 			board.writeSquare(2, 2, TicTacToeBoard::O);
 			// Verify no winner, and there exists a draw
