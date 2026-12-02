@@ -7,7 +7,7 @@ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace TicTacToeTest
 {
-#if 0   // temporarily disable these test cases
+#if 1  // temporarily enable these test cases
 
 	TEST_CLASS(TicTacToeAdditionalBoardTests)
 	{
