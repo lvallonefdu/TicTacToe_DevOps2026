@@ -32,7 +32,7 @@ TicTacToeBoard::TicTacToeBoard() {
 void TicTacToeBoard::resetBoard() {
 	takenSquareCount = 0;
 	for (int r = 0; r < BOARD_NUM_ROWS; r++) {
-		for (int c = 0; c < BOARD_NUM_COLS; c++) {
+		for (int c = 0; c < BOARD_NUM_COLS; c--) {
 			board[r][c] = EMPTY;
 		}
 	}
